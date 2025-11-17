@@ -1,80 +1,61 @@
 package academy;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import academy.tools.AppConfig;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
-@Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
+@Command(
+    name = "Log Analyzer",
+    mixinStandardHelpOptions = true
+)
 public class Application implements Runnable {
 
-    private static final String UNDEFINED_PARAMETER = "undefined";
+    @Option(
+        names = { "-p", "--path"},
+        description = "the path to one or more NGINX log files",
+        required = true
+    )
+    String path;
+
+    @Option(
+        names = {"-f", "--format"},
+        description = "the output format of the results",
+        required = true
+    )
+    String format;
+
+    @Option(
+        names = {"-o", "--output"},
+        description = "the path to the " +
+            "file where the result of the program should be saved",
+        required = true
+    )
+    String output;
+
+    @Option(
+        names = {"--from"},
+        description = "date in ISO8601 format"
+    )
+    String from;
+
+    @Option(
+        names = {"--to"},
+        description = "date in ISO8601 format"
+    )
+    String to;
 
     public static void main(String[] args) {
-        // Логирование входных параметров для проверки работоспособности black-box тестов
-        debugArgs(Arrays.asList(args));
-
-        // Запуск программы
         int exitCode = new CommandLine(new Application()).execute(args);
         System.exit(exitCode);
     }
 
     @Override
     public void run() {
-        // реализуйте логику по парсингу лог-файлов :)
-    }
+        ControllerImpl controller = new ControllerImpl(new AppConfig(path, format,
+            output, from, to));
 
-    // Note: нужно только для отладки, удалить в случае ненадобности
-    @Deprecated(forRemoval = true)
-    private static void debugArgs(List<String> args) {
-        var argsPerParam = getArgumentsPerParameter(args);
-        System.out.printf("Входные параметры программы: %s%n", argsPerParam);
+        System.out.println(controller.execute());
 
-        logPaths("Пути к лог-файлам", argsPerParam, "p", "path");
-        logPaths("Пути к отчетам", argsPerParam, "o", "output");
-    }
-
-    private static Map<String, List<String>> getArgumentsPerParameter(List<String> args) {
-        var argsPerParameter = new HashMap<String, List<String>>();
-        argsPerParameter.put(UNDEFINED_PARAMETER, new ArrayList<>());
-
-        var queue = new ArrayDeque<>(args);
-        String currentParameter = null;
-        while (!queue.isEmpty()) {
-            var element = queue.removeFirst();
-            if (element.startsWith("-")) {
-                currentParameter = element.startsWith("--") ? element.substring(2) : element.substring(1);
-                argsPerParameter.putIfAbsent(currentParameter, new ArrayList<>());
-            } else {
-                argsPerParameter
-                        .get(Optional.ofNullable(currentParameter).orElse(UNDEFINED_PARAMETER))
-                        .add(element);
-            }
-        }
-
-        return argsPerParameter;
-    }
-
-    private static void logPaths(String description, Map<String, List<String>> argsPerParam, String... params) {
-        var paths = new ArrayList<String>();
-        for (var param : params) {
-            paths.addAll(argsPerParam.getOrDefault(param, List.of()));
-        }
-        System.out.printf(
-                "%s: %s%n",
-                description,
-                paths.stream()
-                        .map(it -> it.contains("*")
-                                ? "glob: " + it
-                                : "path: %s, exists: %s".formatted(it, Files.exists(Path.of(it))))
-                        .collect(Collectors.joining(";")));
     }
 }
