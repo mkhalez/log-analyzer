@@ -7,14 +7,16 @@ import academy.tools.ToolsToWorkWithLinesInFile;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import java.util.stream.Stream;
 
 public class ControllerImpl implements Controller {
-    private AppConfig config;
-    private Statistic statistic = new Statistic();
-
+    private final AppConfig config;
+    private final Statistic statistic = new Statistic();
+    private static final Logger logger = LogManager.getLogger(ControllerImpl.class);
     ControllerImpl(AppConfig config) {
         this.config = config;
     }
@@ -22,34 +24,23 @@ public class ControllerImpl implements Controller {
     @Override
     public boolean validate(AppConfig config) {
         Path path = Path.of(config.path());
-        if(Files.exists(path)) {
-            if(Files.isDirectory(path)) {
-                try (DirectoryStream<Path> filesInDirectory1 = Files.newDirectoryStream(path, "*.log");
-                     DirectoryStream<Path> filesInDirectory2= Files.newDirectoryStream(path, "*.txt")) {
-                    processFile(filesInDirectory1);
-                    processFile(filesInDirectory2);
-                    return true;
-                } catch (Exception e) {
-                    return false;
-                }
-            } else {
-                if(!path.endsWith(".log") && !path.endsWith(".txt")) return false;
-                try {
-                    processFile(List.of(path));
-                } catch (Exception e) {
-                    return false;
-                }
+        String stringPath = config.path();
 
-                return true;
-            }
-
-        } else {
-            String stringPath = config.path();
+        if(stringPath.contains("*") || stringPath.contains("?") ||
+            (stringPath.contains("[") && stringPath.contains("]"))) {
 
             int indexOfSlash = stringPath.lastIndexOf('/');
-            String patter = stringPath.substring(
-                indexOfSlash + 1);
-            String pathOfDirectory = stringPath.substring(0, indexOfSlash);
+            String patter;
+            String pathOfDirectory;
+            if(indexOfSlash < 0) {
+                patter = stringPath;
+                pathOfDirectory = ".";
+            } else {
+                patter = stringPath.substring(
+                    indexOfSlash + 1);
+                pathOfDirectory = stringPath.substring(0, indexOfSlash);
+                if(!Files.exists(Path.of(pathOfDirectory))) return false;
+            }
 
             try (DirectoryStream<Path> filesInDirectory =
                      Files.newDirectoryStream(Path.of(pathOfDirectory), patter)) {
@@ -59,6 +50,33 @@ public class ControllerImpl implements Controller {
                 return false;
             }
         }
+
+
+        if(Files.isRegularFile(path)) {
+            if(!path.toString().endsWith(".log") && !path.toString().endsWith(".txt")) {
+                return false;
+            } else {
+                try {
+                    processFile(List.of(path));
+                    return true;
+                } catch (Exception e) {
+                    return false;
+                }
+            }
+        }
+
+        if(Files.isDirectory((path))) {
+            try (DirectoryStream<Path> filesInDirectory1 = Files.newDirectoryStream(path, "*.log");
+                 DirectoryStream<Path> filesInDirectory2= Files.newDirectoryStream(path, "*.txt")) {
+                processFile(filesInDirectory1);
+                processFile(filesInDirectory2);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        return false;
     }
 
     @Override
@@ -76,7 +94,7 @@ public class ControllerImpl implements Controller {
 
                         statistic.analyzeLine(informationFromString);
                     } else {
-                        System.out.println("логирвоание в будущем");
+                        logger.warn("Line does not match format: {}", line);
                     }
                 });
             } catch (Exception e) {
