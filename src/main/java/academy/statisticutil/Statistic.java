@@ -1,5 +1,6 @@
 package academy.statisticutil;
 
+import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -10,19 +11,33 @@ import java.util.Map;
 import java.util.Set;
 
 public class Statistic {
-    private static int MAX_SIZE_OF_WINDOW = 100;
-    private int totalRequestsCount = 0;
-    private double responseSizeInBytesAverage = 0;
-    private int responseSizeInBytesMax = 0;
-    private final Deque<Integer> hundredElement = new ArrayDeque<>();
-    private double responseSizeInBytesP95 = 0;
-    private Map<Integer, Integer> responseCodes = new HashMap<>();
-    private Map<String, Integer> resources = new HashMap<>();
-    private Map<String, InformationOfDate> requestsPerDate = new HashMap<>();
-    private Set<String> uniqueProtocols = new HashSet<>();
-    private Set<String> files = new HashSet<>();
+    public static int MAX_SIZE_OF_WINDOW = 100;
+    public int totalRequestsCount = 0;
+    public double responseSizeInBytesAverage = 0;
+    public int responseSizeInBytesMax = 0;
+    public final Deque<Integer> hundredElement = new ArrayDeque<>();
+    public double responseSizeInBytesP95 = 0;
+    public final Map<Integer, Integer> responseCodes = new HashMap<>();
+    public final Map<String, Integer> resources = new HashMap<>();
+    public final Map<String, InformationOfDate> requestsPerDate = new HashMap<>();
+    public final Set<String> uniqueProtocols = new HashSet<>();
+    public final Set<String> files = new HashSet<>();
+
+    private LocalDate from = null;
+    private LocalDate to = null;
+
+    public Statistic() {}
 
     public void analyzeLine(InformationFromString informationFromString) {
+        String codeOfDate = informationFromString.date();
+        LocalDate dateOfLog = LocalDate.parse(codeOfDate);
+
+        if(from != null && dateOfLog.isBefore(from) ||
+            to != null && dateOfLog.isAfter(to)) {
+            return;
+        }
+
+
         totalRequestsCount++;
 
         int responseSizeInByte = Integer.parseInt(informationFromString.responseSizeInBytes());
@@ -49,7 +64,7 @@ public class Statistic {
 
         resources.merge(informationFromString.resource(), 1, Integer::sum);
 
-        String codeOfDate = informationFromString.date();
+
         if(requestsPerDate.containsKey(codeOfDate)) {
             requestsPerDate.get(codeOfDate).increaseTotalRequestsCount();
         }
@@ -89,5 +104,12 @@ public class Statistic {
             information.setTotalRequestsPercentage(100 * (double)information.getTotalRequestsCount() / totalRequestsCount);
         }
 
+    }
+
+    public void setFrom(LocalDate from){
+        this.from = from;
+    }
+    public void setTo(LocalDate to){
+        this.to = to;
     }
 }

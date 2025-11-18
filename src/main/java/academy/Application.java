@@ -35,7 +35,8 @@ public class Application implements Runnable {
 
     @Option(
         names = {"--from"},
-        description = "date in ISO8601 format"
+        description = "date in ISO8601 format",
+        required = true
     )
     String from;
 

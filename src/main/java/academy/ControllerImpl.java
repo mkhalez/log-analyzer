@@ -7,6 +7,7 @@ import academy.tools.ToolsToWorkWithLinesInFile;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -22,7 +23,47 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public boolean validate(AppConfig config) {
+    public boolean validate() {
+
+        switch (config.format()) {
+            case "json":
+                break;
+            case "markdown":
+                break;
+            case "adoc":
+                break;
+            default:
+                return false;
+        }
+
+        Path outputPath = Path.of(config.output());
+        if(Files.exists(outputPath) || !Files.isWritable(outputPath.getParent()) ||
+            (config.format().equals("json") && !config.output().endsWith(".json")) ||
+            (config.format().equals("markdown") && !config.output().endsWith(".md")) ||
+            (config.format().equals("adoc") && !config.output().endsWith(".ad"))) {
+            return false;
+        }
+
+        try {
+            LocalDate from = null, to = null;
+            if(config.from() != null) {
+                from = LocalDate.parse(config.from());
+            }
+
+            if(config.to() != null) {
+                to = LocalDate.parse(config.to());
+            }
+
+            if(from != null && to != null && to.isBefore(from)) {
+                return false;
+            }
+
+            statistic.setFrom(from);
+            statistic.setTo(to);
+        } catch (Exception e) {
+            return false;
+        }
+
         Path path = Path.of(config.path());
         String stringPath = config.path();
 
@@ -77,11 +118,6 @@ public class ControllerImpl implements Controller {
         }
 
         return false;
-    }
-
-    @Override
-    public boolean execute() {
-        return validate(config);
     }
 
     public void processFile(Iterable<Path> pathsOfFiles) throws Exception {
