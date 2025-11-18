@@ -2,9 +2,11 @@ package academy;
 
 import academy.presentationutil.OutPut;
 import academy.presentationutil.PresentByJSON;
+import academy.presentationutil.PresentByMarkDown;
 import academy.statisticutil.InformationFromString;
 import academy.statisticutil.Statistic;
 import academy.tools.AppConfig;
+import academy.tools.Printer;
 import academy.tools.ToolsToWorkWithLinesInFile;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
@@ -34,6 +36,7 @@ public class ControllerImpl implements Controller {
                 outPut = new PresentByJSON();
                 break;
             case "markdown":
+                outPut = new PresentByMarkDown();
                 break;
             case "adoc":
                 break;
@@ -42,7 +45,11 @@ public class ControllerImpl implements Controller {
         }
 
         Path outputPath = Path.of(config.output());
-        if(Files.exists(outputPath) || !Files.isWritable(outputPath.getParent()) ||
+        Path outputDir = outputPath.getParent();
+        if(outputDir == null) {
+            outputDir = Path.of(".");
+        }
+        if(Files.exists(outputPath) || !Files.isWritable(outputDir) ||
             (config.format().equals("json") && !config.output().endsWith(".json")) ||
             (config.format().equals("markdown") && !config.output().endsWith(".md")) ||
             (config.format().equals("adoc") && !config.output().endsWith(".ad"))) {
@@ -146,6 +153,6 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void outputInformation() {
-        outPut.present(statistic);
+         Printer.print(outPut.present(statistic), Path.of(config.output()));
     }
 }

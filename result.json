@@ -1,0 +1,46 @@
+{
+  "files" : [ "/home/mkh-alez/lab/lab_6/task_2/test.txt", "/home/mkh-alez/lab/lab_6/task_2/test.log" ],
+  "totalRequestsCount" : 3,
+  "responseSizeInBytes" : {
+    "average" : "975.67",
+    "max" : "2592.00",
+    "p95" : "2366.30"
+  },
+  "resources" : [ {
+    "resource" : "/downloads/product_3",
+    "totalRequestsCount" : 1
+  }, {
+    "resource" : "/downloads/product_1",
+    "totalRequestsCount" : 1
+  }, {
+    "resource" : "/downloads/product_2",
+    "totalRequestsCount" : 1
+  } ],
+  "responseCodes" : [ {
+    "code" : 304,
+    "totalResponsesCount" : 1
+  }, {
+    "code" : 404,
+    "totalResponsesCount" : 1
+  }, {
+    "code" : 200,
+    "totalResponsesCount" : 1
+  } ],
+  "requestsPerDate" : [ {
+    "date" : "2015-05-10",
+    "weekday" : "Sunday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : "33.33"
+  }, {
+    "date" : "2015-05-17",
+    "weekday" : "Sunday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : "33.33"
+  }, {
+    "date" : "2015-05-18",
+    "weekday" : "Monday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : "33.33"
+  } ],
+  "uniqueProtocols" : [ "HTTP/1.1", "HTTP/1.2" ]
+}

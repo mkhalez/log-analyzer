@@ -6,15 +6,14 @@ import java.io.StringWriter;
 
 public class PresentByJSON implements OutPut{
     @Override
-    public void present(Statistic statistic) {
+    public String present(Statistic statistic) {
         StringWriter writer = new StringWriter();
         ObjectMapper mapper = new ObjectMapper();
         try {
             mapper.writerWithDefaultPrettyPrinter().writeValue(writer, statistic);
-            System.out.println(writer.toString());
+            return writer.toString();
         } catch (Exception e) {
-            System.out.println("problems to convert to json");
+            return null;
         }
-
     }
 }
