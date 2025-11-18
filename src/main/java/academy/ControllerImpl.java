@@ -1,5 +1,7 @@
 package academy;
 
+import academy.presentationutil.OutPut;
+import academy.presentationutil.PresentByJSON;
 import academy.statisticutil.InformationFromString;
 import academy.statisticutil.Statistic;
 import academy.tools.AppConfig;
@@ -18,6 +20,8 @@ public class ControllerImpl implements Controller {
     private final AppConfig config;
     private final Statistic statistic = new Statistic();
     private static final Logger logger = LogManager.getLogger(ControllerImpl.class);
+    OutPut outPut;
+
     ControllerImpl(AppConfig config) {
         this.config = config;
     }
@@ -27,6 +31,7 @@ public class ControllerImpl implements Controller {
 
         switch (config.format()) {
             case "json":
+                outPut = new PresentByJSON();
                 break;
             case "markdown":
                 break;
@@ -137,5 +142,10 @@ public class ControllerImpl implements Controller {
                 throw new Exception("fail to read files");
             }
         }
+    }
+
+    @Override
+    public void outputInformation() {
+        outPut.present(statistic);
     }
 }

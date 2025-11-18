@@ -1,5 +1,7 @@
 package academy.statisticutil;
 
+
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -7,21 +9,46 @@ import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+@JsonPropertyOrder({"files", "totalRequestsCount", "responseSizeInBytes",
+"resources", "responseCodes", "requestsPerDate", "uniqueProtocols"})
 public class Statistic {
-    public static int MAX_SIZE_OF_WINDOW = 100;
-    public int totalRequestsCount = 0;
-    public double responseSizeInBytesAverage = 0;
-    public int responseSizeInBytesMax = 0;
-    public final Deque<Integer> hundredElement = new ArrayDeque<>();
-    public double responseSizeInBytesP95 = 0;
-    public final Map<Integer, Integer> responseCodes = new HashMap<>();
-    public final Map<String, Integer> resources = new HashMap<>();
-    public final Map<String, InformationOfDate> requestsPerDate = new HashMap<>();
-    public final Set<String> uniqueProtocols = new HashSet<>();
-    public final Set<String> files = new HashSet<>();
+    private final Set<String> files = new HashSet<>();
+    private int totalRequestsCount = 0;
+    private  ResponseSizeInBytes responseSizeInBytes = new ResponseSizeInBytes();
+
+    private List<ResourcesInfo> resources;
+    private final Map<String, ResourcesInfo> mapResources = new HashMap<>();
+
+    public List<ResourcesInfo> getResources() {
+        resources = new ArrayList<>(mapResources.values());
+        return resources;
+    }
+
+    private List<ResponseCodesInfo> responseCodes;
+    private final Map<Integer, ResponseCodesInfo> mapResponseCodes = new HashMap<>();
+
+    public List<ResponseCodesInfo> getResponseCodes() {
+        responseCodes = new ArrayList<>(mapResponseCodes.values());
+        return responseCodes;
+    }
+
+    private final Map<String, RequestsPerDateInfo> mapRequestsPerDate = new HashMap<>();
+    private List<RequestsPerDateInfo> requestsPerDate;
+
+    public List<RequestsPerDateInfo> getRequestsPerDate() {
+        requestsPerDate = new ArrayList<>(mapRequestsPerDate.values());
+        recalculationRequestsPerDate(requestsPerDate);
+        return requestsPerDate;
+    }
+
+
+    private final Deque<Integer> hundredElement = new ArrayDeque<>();
+
+    private final Set<String> uniqueProtocols = new HashSet<>();
 
     private LocalDate from = null;
     private LocalDate to = null;
@@ -43,13 +70,18 @@ public class Statistic {
         int responseSizeInByte = Integer.parseInt(informationFromString.responseSizeInBytes());
 
         // average
-        responseSizeInBytesAverage = (double)(responseSizeInBytesAverage +
-            (responseSizeInByte - responseSizeInBytesAverage) / totalRequestsCount);
+        double currentAverage = responseSizeInBytes.getAverage();
+        currentAverage= (double)(currentAverage +
+            (responseSizeInByte - currentAverage) / totalRequestsCount);
+        responseSizeInBytes.setAverage(currentAverage);
 
         // max
-        if(responseSizeInBytesMax < responseSizeInByte) {
-            responseSizeInBytesMax = responseSizeInByte;
+        int currentMax = responseSizeInBytes.getIntMax();
+        if(currentMax < responseSizeInByte) {
+            responseSizeInBytes.setMax(responseSizeInByte);
         }
+
+        int MAX_SIZE_OF_WINDOW = 100;
 
         if(hundredElement.size() == MAX_SIZE_OF_WINDOW) {
             hundredElement.removeFirst();
@@ -57,24 +89,31 @@ public class Statistic {
         } else {
             hundredElement.addLast(responseSizeInByte);
         }
-        // p95
-        responseSizeInBytesP95 = calculateP95();
 
-        responseCodes.merge(Integer.parseInt(informationFromString.code()), 1, Integer::sum);
-
-        resources.merge(informationFromString.resource(), 1, Integer::sum);
-
-
-        if(requestsPerDate.containsKey(codeOfDate)) {
-            requestsPerDate.get(codeOfDate).increaseTotalRequestsCount();
+        String currentNameOfResource = informationFromString.resource();
+        ResourcesInfo currentResource = mapResources.get(currentNameOfResource);
+        if(currentResource == null) {
+            mapResources.put(currentNameOfResource,
+                new ResourcesInfo(currentNameOfResource, 1));
+        } else {
+            currentResource.increaseTotalRequestsCount();
         }
-        else {
-            requestsPerDate.put(codeOfDate, new InformationOfDate(
-                informationFromString.weekday(),
-                1,
-                0));
+
+        int currentResponseCode = Integer.parseInt(informationFromString.code());
+        ResponseCodesInfo currentCode = mapResponseCodes.get(currentResponseCode);
+        if(currentCode == null) {
+            mapResponseCodes.put(currentResponseCode,
+                new ResponseCodesInfo(currentResponseCode, 1));
+        } else {
+            currentCode.increaseTotalResponsesCount();
         }
-        recalculationRequestsPerDate();
+
+        String currentDate = informationFromString.date();
+        RequestsPerDateInfo currentRequestsPerDate = mapRequestsPerDate.get(currentDate);
+        if(currentRequestsPerDate == null) {
+            mapRequestsPerDate.put(currentDate,
+                new RequestsPerDateInfo(currentDate, informationFromString.weekday(), 1, 0));
+        }
 
         uniqueProtocols.add(informationFromString.protocol());
 
@@ -99,12 +138,6 @@ public class Statistic {
         return result;
     }
 
-    private void recalculationRequestsPerDate() {
-        for(InformationOfDate information : requestsPerDate.values()) {
-            information.setTotalRequestsPercentage(100 * (double)information.getTotalRequestsCount() / totalRequestsCount);
-        }
-
-    }
 
     public void setFrom(LocalDate from){
         this.from = from;
@@ -112,4 +145,31 @@ public class Statistic {
     public void setTo(LocalDate to){
         this.to = to;
     }
+
+
+    public Set<String> getFiles() {
+        return files;
+    }
+
+    public int getTotalRequestsCount() {
+        return totalRequestsCount;
+    }
+
+    public ResponseSizeInBytes getResponseSizeInBytes() {
+        // p95
+        responseSizeInBytes.setP95(calculateP95());
+        return responseSizeInBytes;
+    }
+
+    public Set<String> getUniqueProtocols() {
+        return uniqueProtocols;
+    }
+
+    private void recalculationRequestsPerDate(List<RequestsPerDateInfo> getRequestsPerDate) {
+        for(var date : getRequestsPerDate) {
+            date.setTotalRequestsPercentage(100 * (double)date.getTotalRequestsCount() / totalRequestsCount);
+        }
+
+    }
+
 }
