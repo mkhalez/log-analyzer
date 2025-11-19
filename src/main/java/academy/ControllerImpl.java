@@ -1,6 +1,7 @@
 package academy;
 
 import academy.presentationutil.OutPut;
+import academy.presentationutil.PresentByAdoc;
 import academy.presentationutil.PresentByJSON;
 import academy.presentationutil.PresentByMarkDown;
 import academy.statisticutil.InformationFromString;
@@ -39,6 +40,7 @@ public class ControllerImpl implements Controller {
                 outPut = new PresentByMarkDown();
                 break;
             case "adoc":
+                outPut = new PresentByAdoc();
                 break;
             default:
                 return false;
@@ -52,7 +54,7 @@ public class ControllerImpl implements Controller {
         if(Files.exists(outputPath) || !Files.isWritable(outputDir) ||
             (config.format().equals("json") && !config.output().endsWith(".json")) ||
             (config.format().equals("markdown") && !config.output().endsWith(".md")) ||
-            (config.format().equals("adoc") && !config.output().endsWith(".ad"))) {
+            (config.format().equals("adoc") && !config.output().endsWith(".adoc"))) {
             return false;
         }
 
