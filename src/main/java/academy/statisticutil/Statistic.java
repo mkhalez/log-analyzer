@@ -81,7 +81,7 @@ public class Statistic {
             responseSizeInBytes.setMax(responseSizeInByte);
         }
 
-        int MAX_SIZE_OF_WINDOW = 100;
+        int MAX_SIZE_OF_WINDOW = 250;
 
         if(hundredElement.size() == MAX_SIZE_OF_WINDOW) {
             hundredElement.removeFirst();
