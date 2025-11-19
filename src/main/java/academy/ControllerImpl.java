@@ -9,14 +9,16 @@ import academy.statisticutil.Statistic;
 import academy.tools.AppConfig;
 import academy.tools.Printer;
 import academy.tools.ToolsToWorkWithLinesInFile;
-import java.nio.file.DirectoryStream;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.URL;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.PathMatcher;
 import java.time.LocalDate;
-import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
 import java.util.stream.Stream;
 
 public class ControllerImpl implements Controller {
@@ -85,25 +87,42 @@ public class ControllerImpl implements Controller {
             (stringPath.contains("[") && stringPath.contains("]"))) {
 
             int indexOfSlash = stringPath.lastIndexOf('/');
-            String patter;
+            String pattern;
             String pathOfDirectory;
             if(indexOfSlash < 0) {
-                patter = stringPath;
+                pattern = stringPath;
                 pathOfDirectory = ".";
             } else {
-                patter = stringPath.substring(
+                pattern = stringPath.substring(
                     indexOfSlash + 1);
                 pathOfDirectory = stringPath.substring(0, indexOfSlash);
                 if(!Files.exists(Path.of(pathOfDirectory))) return false;
             }
 
-            try (DirectoryStream<Path> filesInDirectory =
-                     Files.newDirectoryStream(Path.of(pathOfDirectory), patter)) {
-                processFile(filesInDirectory);
+            PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:" + pattern);
+            Path root = Path.of(pathOfDirectory);
+            try(Stream<Path> stream = Files.walk(root)) {
+                processResources(stream, matcher);
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        if(stringPath.startsWith("https://")) {
+            URL url;
+            try {
+                url = new URL(stringPath);
+            } catch (Exception e) {
+                return false;
+            }
+
+            try(BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()))) {
+                processResources(reader.lines(), url.toString());
                 return true;
             } catch (Exception e) {
                 return false;
             }
+
         }
 
 
@@ -112,7 +131,7 @@ public class ControllerImpl implements Controller {
                 return false;
             } else {
                 try {
-                    processFile(List.of(path));
+                    processResources(Stream.of(path), null);
                     return true;
                 } catch (Exception e) {
                     return false;
@@ -121,10 +140,9 @@ public class ControllerImpl implements Controller {
         }
 
         if(Files.isDirectory((path))) {
-            try (DirectoryStream<Path> filesInDirectory1 = Files.newDirectoryStream(path, "*.log");
-                 DirectoryStream<Path> filesInDirectory2= Files.newDirectoryStream(path, "*.txt")) {
-                processFile(filesInDirectory1);
-                processFile(filesInDirectory2);
+            try (Stream<Path> stream = Files.walk(path)) {
+                PathMatcher matcher = FileSystems.getDefault().getPathMatcher("regex:.*\\.(log|txt)");
+                processResources(stream, matcher);
                 return true;
             } catch (Exception e) {
                 return false;
@@ -134,23 +152,37 @@ public class ControllerImpl implements Controller {
         return false;
     }
 
-    public void processFile(Iterable<Path> pathsOfFiles) throws Exception {
-        for (Path path : pathsOfFiles) {
-            try(Stream<String> stream = Files.lines(path)) {
-                stream.forEach(line -> {
-                    if(ToolsToWorkWithLinesInFile.checkFormat(line)) {
-                        InformationFromString informationFromString = ToolsToWorkWithLinesInFile
-                            .getInformationFromString(line, path.toString());
+    private void processResources(Stream<Path> stream, PathMatcher matcher) throws Exception {
+        stream.filter(Files::isRegularFile)
+            .filter(p -> matcher == null || matcher.matches(p.getFileName()))
+            .forEach(p -> {
+                try (Stream<String> innerStream = Files.lines(p)) {
+                    processStream(innerStream, p.toString());
+                } catch (Exception e) {
+                    throw new RuntimeException("fail to read files");
+                }
+            });
+    }
 
-                        statistic.analyzeLine(informationFromString);
-                    } else {
-                        logger.warn("Line does not match format: {}", line);
-                    }
-                });
-            } catch (Exception e) {
-                throw new Exception("fail to read files");
-            }
+    private void processResources(Stream<String> stream, String path) throws Exception {
+        try {
+            processStream(stream, path);
+        } catch (Exception e) {
+            throw new Exception("fail to read files");
         }
+    }
+
+    private void processStream(Stream<String> stream, String path) {
+        stream.forEach(line -> {
+            if(ToolsToWorkWithLinesInFile.checkFormat(line)) {
+                InformationFromString informationFromString = ToolsToWorkWithLinesInFile
+                    .getInformationFromString(line, path);
+
+                statistic.analyzeLine(informationFromString);
+            } else {
+                logger.warn("Line does not match format: {}", line);
+            }
+        });
     }
 
     @Override

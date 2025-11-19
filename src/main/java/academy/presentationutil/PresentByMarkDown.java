@@ -38,7 +38,7 @@ public class PresentByMarkDown implements OutPut{
         result.append("| Code | Quantity |\n");
         result.append("|:---|---:|\n");
         List<ResponseCodesInfo> responseCodesInfos = statistic.getResponseCodes();
-        for (int i = 0; i < resourcesInfos.size(); i++) {
+        for (int i = 0; i < responseCodesInfos.size(); i++) {
             result.append("| ").append(responseCodesInfos.get(i).getCode())
                 .append(" | ").append(responseCodesInfos.get(i).getTotalResponsesCount())
                 .append(" |\n");
@@ -48,7 +48,7 @@ public class PresentByMarkDown implements OutPut{
         result.append("| date | weekday | totalRequestsCount | totalRequestsPercentage |\n");
         result.append("|:---|:---:|:---:|---:|\n");
         List<RequestsPerDateInfo> requestsPerDateInfos = statistic.getRequestsPerDate();
-        for (int i = 0; i < resourcesInfos.size(); i++) {
+        for (int i = 0; i < requestsPerDateInfos.size(); i++) {
             result.append("| ").append(requestsPerDateInfos.get(i).getDate())
                 .append(" | ").append(requestsPerDateInfos.get(i).getWeekday())
                 .append(" | ").append(requestsPerDateInfos.get(i).getTotalRequestsCount())

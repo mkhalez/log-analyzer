@@ -113,6 +113,8 @@ public class Statistic {
         if(currentRequestsPerDate == null) {
             mapRequestsPerDate.put(currentDate,
                 new RequestsPerDateInfo(currentDate, informationFromString.weekday(), 1, 0));
+        } else {
+            currentRequestsPerDate.increaseTotalRequestsCount();
         }
 
         uniqueProtocols.add(informationFromString.protocol());
