@@ -5,6 +5,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
@@ -12,6 +14,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @JsonPropertyOrder({"files", "totalRequestsCount", "responseSizeInBytes",
 "resources", "responseCodes", "requestsPerDate", "uniqueProtocols", "uniqueProtocolsAndQuantityOfIt"})
@@ -25,7 +28,9 @@ public class Statistic {
 
     public List<ResourcesInfo> getResources() {
         resources = new ArrayList<>(mapResources.values());
-        return resources;
+        resources.sort(Collections.reverseOrder());
+
+        return resources.subList(0, Math.min(resources.size(), 10));
     }
 
     private List<ResponseCodesInfo> responseCodes;
@@ -90,7 +95,7 @@ public class Statistic {
             responseSizeInBytes.setMax(responseSizeInByte);
         }
 
-        int MAX_SIZE_OF_WINDOW = 250;
+        int MAX_SIZE_OF_WINDOW = 300;
 
         if(hundredElement.size() == MAX_SIZE_OF_WINDOW) {
             hundredElement.removeFirst();
@@ -166,7 +171,8 @@ public class Statistic {
 
 
     public Set<String> getFiles() {
-        return files;
+        List<String> filesToReturn = new ArrayList<>(files);
+        return filesToReturn.stream().map(Statistic::getFileName).collect(Collectors.toSet());
     }
 
     public int getTotalRequestsCount() {
@@ -184,6 +190,15 @@ public class Statistic {
             date.setTotalRequestsPercentage(100 * (double)date.getTotalRequestsCount() / totalRequestsCount);
         }
 
+    }
+
+    private static String getFileName(String fullFileName) {
+        int lastSeparatorIndex = fullFileName.lastIndexOf("/");
+        if(lastSeparatorIndex == -1) {
+            return fullFileName;
+        }
+
+        return fullFileName.substring(lastSeparatorIndex + 1);
     }
 
 }

@@ -36,8 +36,8 @@ public class RequestsPerDateInfo {
         return totalRequestsCount;
     }
 
-    public String getTotalRequestsPercentage() {
-        return String.format("%.2f", totalRequestsPercentage);
+    public double getTotalRequestsPercentage() {
+        return Math.round(totalRequestsPercentage * 100.0) / 100.0;
     }
 
     public String getDate() {

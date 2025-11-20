@@ -1,7 +1,7 @@
 {
   "files": [
-    "part1.txt",
-    "part2.txt"
+    "part2.txt",
+    "part1.txt"
   ],
   "totalRequestsCount": 256,
   "responseSizeInBytes": {
@@ -52,5 +52,18 @@
     "HTTP/1.0",
     "HTTP/2.1",
     "grpc"
-  ]
+  ],
+    "uniqueProtocolsAndQuantityOfIt" : [ {
+        "protocol" : "HTTP/1.0",
+        "totalUsageCount" : 2
+    }, {
+        "protocol" : "HTTP/1.1",
+        "totalUsageCount" : 251
+    }, {
+        "protocol" : "HTTP/2.1",
+        "totalUsageCount" : 1
+    }, {
+        "protocol" : "grpc",
+        "totalUsageCount" : 2
+    } ]
 }

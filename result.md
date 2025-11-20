@@ -12,9 +12,9 @@
 
 | Resource | Quantity |
 |:---|:---|
-| /downloads/product_3 | 72 |
 | /downloads/product_1 | 30246 |
 | /downloads/product_2 | 21094 |
+| /downloads/product_3 | 72 |
 
 #### responseCodes
 

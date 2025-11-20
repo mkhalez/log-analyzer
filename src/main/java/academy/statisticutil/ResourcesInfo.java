@@ -1,10 +1,11 @@
 package academy.statisticutil;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
 
 @JsonPropertyOrder({"resource", "totalRequestsCount"})
-public class ResourcesInfo {
+public class ResourcesInfo implements Comparable<ResourcesInfo> {
     private String resource;
     private int totalRequestsCount = 0;
 
@@ -26,5 +27,10 @@ public class ResourcesInfo {
 
     public void increaseTotalRequestsCount() {
         totalRequestsCount++;
+    }
+
+    @Override
+    public int compareTo(@NotNull ResourcesInfo other) {
+        return Integer.compare(this.totalRequestsCount, other.getTotalRequestsCount());
     }
 }

@@ -12,7 +12,6 @@ public class ResponseSizeInBytes {
 
     public ResponseSizeInBytes() {}
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "0.00")
     public double getAverage() {
         return Math.round(average * 100.0) / 100.0;
     }
@@ -25,16 +24,16 @@ public class ResponseSizeInBytes {
         return max;
     }
 
-    public String getMax() {
-        return String.format("%.2f", (double)max);
+    public double getMax() {
+        return Math.round(max * 100.0) / 100.0;
     }
 
     public void setMax(int max) {
         this.max = max;
     }
 
-    public String getP95() {
-        return String.format("%.2f",p95);
+    public double getP95() {
+        return Math.round(p95 * 100.0) / 100.0;
     }
 
     public void setP95(double p95) {

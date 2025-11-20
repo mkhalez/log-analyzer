@@ -1,139 +1,51 @@
 {
-  "files" : [ "https://raw.githubusercontent.com/elastic/examples/master/Common%20Data%20Formats/nginx_logs/nginx_logs" ],
-  "totalRequestsCount" : 51412,
+  "files" : [ "/home/mkh-alez/t_academy_hw/java/hw3-log-analyzer/scripts/data/input/logs/part1.txt", "/home/mkh-alez/t_academy_hw/java/hw3-log-analyzer/scripts/data/input/logs/part2.txt" ],
+  "totalRequestsCount" : 256,
   "responseSizeInBytes" : {
-    "average" : "592378.44",
-    "max" : "86377168.00",
-    "p95" : "490.00"
+    "average" : "206.05",
+    "max" : "3318.00",
+    "p95" : "346.00"
   },
   "resources" : [ {
-    "resource" : "/downloads/product_3",
-    "totalRequestsCount" : 72
-  }, {
     "resource" : "/downloads/product_1",
-    "totalRequestsCount" : 30246
+    "totalRequestsCount" : 145
   }, {
     "resource" : "/downloads/product_2",
-    "totalRequestsCount" : 21094
+    "totalRequestsCount" : 111
   } ],
   "responseCodes" : [ {
     "code" : 304,
-    "totalResponsesCount" : 13330
-  }, {
-    "code" : 416,
-    "totalResponsesCount" : 4
-  }, {
-    "code" : 403,
-    "totalResponsesCount" : 38
+    "totalResponsesCount" : 139
   }, {
     "code" : 404,
-    "totalResponsesCount" : 33876
+    "totalResponsesCount" : 103
   }, {
     "code" : 200,
-    "totalResponsesCount" : 3981
-  }, {
-    "code" : 206,
-    "totalResponsesCount" : 183
+    "totalResponsesCount" : 14
   } ],
   "requestsPerDate" : [ {
-    "date" : "2015-05-30",
-    "weekday" : "Saturday",
-    "totalRequestsCount" : 2875,
-    "totalRequestsPercentage" : "5.59"
-  }, {
-    "date" : "2015-05-20",
-    "weekday" : "Wednesday",
-    "totalRequestsCount" : 2849,
-    "totalRequestsPercentage" : "5.54"
-  }, {
-    "date" : "2015-05-31",
-    "weekday" : "Sunday",
-    "totalRequestsCount" : 2860,
-    "totalRequestsPercentage" : "5.56"
-  }, {
-    "date" : "2015-05-21",
-    "weekday" : "Thursday",
-    "totalRequestsCount" : 2880,
-    "totalRequestsPercentage" : "5.60"
-  }, {
-    "date" : "2015-05-22",
+    "date" : "2015-05-01",
     "weekday" : "Friday",
-    "totalRequestsCount" : 2876,
-    "totalRequestsPercentage" : "5.59"
-  }, {
-    "date" : "2015-06-01",
-    "weekday" : "Monday",
-    "totalRequestsCount" : 2834,
-    "totalRequestsPercentage" : "5.51"
-  }, {
-    "date" : "2015-05-23",
-    "weekday" : "Saturday",
-    "totalRequestsCount" : 2891,
-    "totalRequestsPercentage" : "5.62"
-  }, {
-    "date" : "2015-06-02",
-    "weekday" : "Tuesday",
-    "totalRequestsCount" : 2862,
-    "totalRequestsPercentage" : "5.57"
-  }, {
-    "date" : "2015-05-24",
-    "weekday" : "Sunday",
-    "totalRequestsCount" : 2851,
-    "totalRequestsPercentage" : "5.55"
-  }, {
-    "date" : "2015-06-03",
-    "weekday" : "Wednesday",
-    "totalRequestsCount" : 2823,
-    "totalRequestsPercentage" : "5.49"
-  }, {
-    "date" : "2015-05-25",
-    "weekday" : "Monday",
-    "totalRequestsCount" : 2832,
-    "totalRequestsPercentage" : "5.51"
-  }, {
-    "date" : "2015-06-04",
-    "weekday" : "Thursday",
-    "totalRequestsCount" : 893,
-    "totalRequestsPercentage" : "1.74"
-  }, {
-    "date" : "2015-05-26",
-    "weekday" : "Tuesday",
-    "totalRequestsCount" : 2877,
-    "totalRequestsPercentage" : "5.60"
-  }, {
-    "date" : "2015-05-27",
-    "weekday" : "Wednesday",
-    "totalRequestsCount" : 2883,
-    "totalRequestsPercentage" : "5.61"
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : "0.39"
   }, {
     "date" : "2015-05-17",
     "weekday" : "Sunday",
-    "totalRequestsCount" : 1966,
-    "totalRequestsPercentage" : "3.82"
-  }, {
-    "date" : "2015-05-28",
-    "weekday" : "Thursday",
-    "totalRequestsCount" : 2850,
-    "totalRequestsPercentage" : "5.54"
-  }, {
-    "date" : "2015-05-18",
-    "weekday" : "Monday",
-    "totalRequestsCount" : 2850,
-    "totalRequestsPercentage" : "5.54"
-  }, {
-    "date" : "2015-05-29",
-    "weekday" : "Friday",
-    "totalRequestsCount" : 2834,
-    "totalRequestsPercentage" : "5.51"
-  }, {
-    "date" : "2015-05-19",
-    "weekday" : "Tuesday",
-    "totalRequestsCount" : 2826,
-    "totalRequestsPercentage" : "5.50"
+    "totalRequestsCount" : 255,
+    "totalRequestsPercentage" : "99.61"
   } ],
-  "uniqueProtocols" : [ "HTTP/1.1" ],
+  "uniqueProtocols" : [ "HTTP/1.0", "HTTP/1.1", "HTTP/2.1", "grpc" ],
   "uniqueProtocolsAndQuantityOfIt" : [ {
-    "resource" : "HTTP/1.1",
-    "totalRequestsCount" : 51412
+    "protocol" : "HTTP/1.0",
+    "totalUsageCount" : 2
+  }, {
+    "protocol" : "HTTP/1.1",
+    "totalUsageCount" : 251
+  }, {
+    "protocol" : "HTTP/2.1",
+    "totalUsageCount" : 1
+  }, {
+    "protocol" : "grpc",
+    "totalUsageCount" : 2
   } ]
 }

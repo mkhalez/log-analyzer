@@ -4,12 +4,13 @@ import academy.tools.AppConfig;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
+import java.util.concurrent.Callable;
 
 @Command(
     name = "Log Analyzer",
     mixinStandardHelpOptions = true
 )
-public class Application implements Runnable {
+public class Application implements Callable<Integer> {
 
     @Option(
         names = { "-p", "--path"},
@@ -35,8 +36,7 @@ public class Application implements Runnable {
 
     @Option(
         names = {"--from"},
-        description = "date in ISO8601 format",
-        required = true
+        description = "date in ISO8601 format"
     )
     String from;
 
@@ -52,11 +52,11 @@ public class Application implements Runnable {
     }
 
     @Override
-    public void run() {
+    public Integer call() {
         ControllerImpl controller = new ControllerImpl(new AppConfig(path, format,
             output, from, to));
 
-        System.out.println(controller.execute());
+        return controller.execute();
 
     }
 }
