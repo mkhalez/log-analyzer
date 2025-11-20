@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Set;
 
 @JsonPropertyOrder({"files", "totalRequestsCount", "responseSizeInBytes",
-"resources", "responseCodes", "requestsPerDate", "uniqueProtocols"})
+"resources", "responseCodes", "requestsPerDate", "uniqueProtocols", "uniqueProtocolsAndQuantityOfIt"})
 public class Statistic {
     private final Set<String> files = new HashSet<>();
     private int totalRequestsCount = 0;
@@ -45,10 +45,21 @@ public class Statistic {
         return requestsPerDate;
     }
 
-
     private final Deque<Integer> hundredElement = new ArrayDeque<>();
 
-    private final Set<String> uniqueProtocols = new HashSet<>();
+    private final Map<String, UniqueProtocolsInfo> mapUniqueProtocols = new HashMap<>();
+    private List<String> uniqueProtocols;
+    private List<UniqueProtocolsInfo> uniqueProtocolsAndQuantityOfIt;
+
+    public List<String> getUniqueProtocols() {
+        uniqueProtocols = new ArrayList<>(mapUniqueProtocols.keySet());
+        return uniqueProtocols;
+    }
+
+    public List<UniqueProtocolsInfo> getUniqueProtocolsAndQuantityOfIt() {
+        uniqueProtocolsAndQuantityOfIt = new ArrayList<>(mapUniqueProtocols.values());
+        return uniqueProtocolsAndQuantityOfIt;
+    }
 
     private LocalDate from = null;
     private LocalDate to = null;
@@ -69,13 +80,11 @@ public class Statistic {
 
         int responseSizeInByte = Integer.parseInt(informationFromString.responseSizeInBytes());
 
-        // average
         double currentAverage = responseSizeInBytes.getAverage();
         currentAverage= (double)(currentAverage +
             (responseSizeInByte - currentAverage) / totalRequestsCount);
         responseSizeInBytes.setAverage(currentAverage);
 
-        // max
         int currentMax = responseSizeInBytes.getIntMax();
         if(currentMax < responseSizeInByte) {
             responseSizeInBytes.setMax(responseSizeInByte);
@@ -117,7 +126,14 @@ public class Statistic {
             currentRequestsPerDate.increaseTotalRequestsCount();
         }
 
-        uniqueProtocols.add(informationFromString.protocol());
+        String currentNameOfProtocol = informationFromString.protocol();;
+        UniqueProtocolsInfo currentProtocol = mapUniqueProtocols.get(currentNameOfProtocol);
+        if(currentProtocol == null) {
+            mapUniqueProtocols.put(currentNameOfProtocol,
+                new UniqueProtocolsInfo(currentNameOfProtocol, 1));
+        } else {
+            currentProtocol.increaseTotalUsageCount();
+        }
 
         files.add(informationFromString.path());
     }
@@ -161,10 +177,6 @@ public class Statistic {
         // p95
         responseSizeInBytes.setP95(calculateP95());
         return responseSizeInBytes;
-    }
-
-    public Set<String> getUniqueProtocols() {
-        return uniqueProtocols;
     }
 
     private void recalculationRequestsPerDate(List<RequestsPerDateInfo> getRequestsPerDate) {

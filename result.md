@@ -1,7 +1,7 @@
 #### General information
 
 | Metric | Value |
-|:---|---:|
+|:---|:---|
 | files | https://raw.githubusercontent.com/elastic/examples/master/Common%20Data%20Formats/nginx_logs/nginx_logs |
 | totalRequestsCount | 51412 |
 | average responseSizeInBytes | 592378.44 |
@@ -11,7 +11,7 @@
 #### resources
 
 | Resource | Quantity |
-|:---|---:|
+|:---|:---|
 | /downloads/product_3 | 72 |
 | /downloads/product_1 | 30246 |
 | /downloads/product_2 | 21094 |
@@ -19,7 +19,7 @@
 #### responseCodes
 
 | Code | Quantity |
-|:---|---:|
+|:---|:---|
 | 304 | 13330 |
 | 416 | 4 |
 | 403 | 38 |
@@ -30,7 +30,7 @@
 #### requestsPerDate
 
 | date | weekday | totalRequestsCount | totalRequestsPercentage |
-|:---|:---:|:---:|---:|
+|:---|:---|:---|:---|
 | 2015-05-30 | Saturday | 2875 | 5.59 |
 | 2015-05-20 | Wednesday | 2849 | 5.54 |
 | 2015-05-31 | Sunday | 2860 | 5.56 |
@@ -53,6 +53,10 @@
 
 #### uniqueProtocols
 
-| Number № | Protocol |
-|:---|---:|
-| №1 | HTTP/1.1 |
+* HTTP/1.1
+
+#### responseCodes
+
+| Code | Quantity |
+|:---|:---|
+| HTTP/1.1 | 51412 |

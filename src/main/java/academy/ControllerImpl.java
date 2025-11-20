@@ -45,6 +45,7 @@ public class ControllerImpl implements Controller {
                 outPut = new PresentByAdoc();
                 break;
             default:
+                logger.error("not correct format");
                 return false;
         }
 
@@ -57,6 +58,7 @@ public class ControllerImpl implements Controller {
             (config.format().equals("json") && !config.output().endsWith(".json")) ||
             (config.format().equals("markdown") && !config.output().endsWith(".md")) ||
             (config.format().equals("adoc") && !config.output().endsWith(".adoc"))) {
+            logger.error("not correct format of output");
             return false;
         }
 
@@ -77,6 +79,7 @@ public class ControllerImpl implements Controller {
             statistic.setFrom(from);
             statistic.setTo(to);
         } catch (Exception e) {
+            logger.error("not correct format of date");
             return false;
         }
 
@@ -96,14 +99,20 @@ public class ControllerImpl implements Controller {
                 pattern = stringPath.substring(
                     indexOfSlash + 1);
                 pathOfDirectory = stringPath.substring(0, indexOfSlash);
-                if(!Files.exists(Path.of(pathOfDirectory))) return false;
+                if(!Files.exists(Path.of(pathOfDirectory))) {
+                    logger.error("the transferred directory from the template does not exist");
+                    return false;
+                }
             }
 
             PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:" + pattern);
             Path root = Path.of(pathOfDirectory);
             try(Stream<Path> stream = Files.walk(root)) {
                 processResources(stream, matcher);
+                logger.info("correct work with patter");
+                return true;
             } catch (Exception e) {
+                logger.error("error in working with  with patter");
                 return false;
             }
         }
@@ -113,13 +122,16 @@ public class ControllerImpl implements Controller {
             try {
                 url = new URL(stringPath);
             } catch (Exception e) {
+                logger.error("error in working with remote resource");
                 return false;
             }
 
             try(BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()))) {
                 processResources(reader.lines(), url.toString());
+                logger.info("correct work with remote resource");
                 return true;
             } catch (Exception e) {
+                logger.error("error in reading remote resource");
                 return false;
             }
 
@@ -132,8 +144,10 @@ public class ControllerImpl implements Controller {
             } else {
                 try {
                     processResources(Stream.of(path), null);
+                    logger.info("correct work with file");
                     return true;
                 } catch (Exception e) {
+                    logger.error("error in working with file");
                     return false;
                 }
             }
@@ -143,8 +157,10 @@ public class ControllerImpl implements Controller {
             try (Stream<Path> stream = Files.walk(path)) {
                 PathMatcher matcher = FileSystems.getDefault().getPathMatcher("regex:.*\\.(log|txt)");
                 processResources(stream, matcher);
+                logger.info("correct work with directory");
                 return true;
             } catch (Exception e) {
+                logger.error("error in working with directory");
                 return false;
             }
         }
@@ -177,7 +193,6 @@ public class ControllerImpl implements Controller {
             if(ToolsToWorkWithLinesInFile.checkFormat(line)) {
                 InformationFromString informationFromString = ToolsToWorkWithLinesInFile
                     .getInformationFromString(line, path);
-
                 statistic.analyzeLine(informationFromString);
             } else {
                 logger.warn("Line does not match format: {}", line);

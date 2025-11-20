@@ -4,6 +4,7 @@ import academy.statisticutil.RequestsPerDateInfo;
 import academy.statisticutil.ResourcesInfo;
 import academy.statisticutil.ResponseCodesInfo;
 import academy.statisticutil.Statistic;
+import academy.statisticutil.UniqueProtocolsInfo;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,9 +33,9 @@ public class PresentByAdoc implements OutPut{
         result.append("|Resource |Quantity\n");
         result.append("\n");
         List<ResourcesInfo> resourcesInfos = statistic.getResources();
-        for (int i = 0; i < resourcesInfos.size(); i++) {
-            result.append("|").append(resourcesInfos.get(i).getResource())
-                .append(" |").append(resourcesInfos.get(i).getTotalRequestsCount())
+        for (ResourcesInfo resourcesInfo : resourcesInfos) {
+            result.append("|").append(resourcesInfo.getResource())
+                .append(" |").append(resourcesInfo.getTotalRequestsCount())
                 .append("\n");
         }
         result.append("|===\n");
@@ -45,7 +46,7 @@ public class PresentByAdoc implements OutPut{
         result.append("|Code |Quantity\n");
         result.append("\n");
         List<ResponseCodesInfo> responseCodesInfos = statistic.getResponseCodes();
-        for (int i = 0; i < resourcesInfos.size(); i++) {
+        for(int i = 0; i < responseCodesInfos.size(); i++) {
             result.append("|").append(responseCodesInfos.get(i).getCode())
                 .append(" |").append(responseCodesInfos.get(i).getTotalResponsesCount())
                 .append("\n");
@@ -58,7 +59,7 @@ public class PresentByAdoc implements OutPut{
         result.append("|date |weekday |totalRequestsCount |totalRequestsPercentage\n");
         result.append("\n");
         List<RequestsPerDateInfo> requestsPerDateInfos = statistic.getRequestsPerDate();
-        for (int i = 0; i < resourcesInfos.size(); i++) {
+        for(int i = 0; i < requestsPerDateInfos.size(); i++) {
             result.append("|").append(requestsPerDateInfos.get(i).getDate())
                 .append(" |").append(requestsPerDateInfos.get(i).getWeekday())
                 .append(" |").append(requestsPerDateInfos.get(i).getTotalRequestsCount())
@@ -68,16 +69,26 @@ public class PresentByAdoc implements OutPut{
         result.append("|===\n");
 
         result.append("\n== uniqueProtocols\n\n");
-        result.append("[options=\"header\", cols = \"l, r\"]\n");
-        result.append("|===\n");
-        result.append("|Number № |Protocol\n");
-        result.append("\n");
         List<String> uniqueProtocols  = new ArrayList<>(statistic.getUniqueProtocols());
-        for (int i = 0; i < uniqueProtocols.size(); i++) {
-            result.append("|").append("#").append(i + 1)
-                .append(" |").append(uniqueProtocols.get(i))
+        for(String uniqueProtocol : uniqueProtocols) {
+            result.append("* ").append(uniqueProtocol)
                 .append("\n");
         }
+
+        result.append("\n== uniqueProtocolsAndQuantityOfIt\n\n");
+        result.append("[options=\"header\", cols = \"l, r\"]\n");
+        result.append("|===\n");
+        result.append("|Protocol |Quantity\n");
+        result.append("\n");
+        List<UniqueProtocolsInfo> uniqueProtocolsInfos = statistic.getUniqueProtocolsAndQuantityOfIt();
+        for(int i = 0; i < uniqueProtocolsInfos.size(); i++) {
+            result.append("|").append(uniqueProtocolsInfos.get(i).getProtocol())
+                .append(" |").append(uniqueProtocolsInfos.get(i).getTotalUsageCount())
+                .append("\n");
+        }
+        result.append("|===\n");
+
+
 
         return result.toString();
 
