@@ -12,6 +12,7 @@ import academy.tools.ToolsToWorkWithLinesInFile;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
@@ -121,7 +122,7 @@ public class ControllerImpl implements Controller {
                 processResources(stream, matcher);
                 logger.info("correct work with patter");
                 return true;
-            } catch (Exception e) {
+            } catch (IOException e) {
                 logger.error("error in working with  with patter");
                 return false;
             }
@@ -131,7 +132,7 @@ public class ControllerImpl implements Controller {
             URL url;
             try {
                 url = new URL(stringPath);
-            } catch (Exception e) {
+            } catch (MalformedURLException e) {
                 logger.error("error in working with remote resource");
                 return false;
             }
@@ -152,7 +153,7 @@ public class ControllerImpl implements Controller {
                 processResources(stream, matcher);
                 logger.info("correct work with directory");
                 return true;
-            } catch (Exception e) {
+            } catch (IOException e) {
                 logger.error("error in working with directory");
                 return false;
             }
