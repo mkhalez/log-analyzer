@@ -33,4 +33,19 @@ public class ResourcesInfo implements Comparable<ResourcesInfo> {
     public int compareTo(@NotNull ResourcesInfo other) {
         return Integer.compare(this.totalRequestsCount, other.getTotalRequestsCount());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        ResourcesInfo that = (ResourcesInfo) o;
+        return totalRequestsCount == that.totalRequestsCount &&
+            Objects.equals(resource, that.resource);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(resource, totalRequestsCount);
+    }
+
 }

@@ -1,0 +1,6 @@
+93.180.71.3 - - [17/Feb/2014:09:05:01 +0000] "GET /downloads/product_1 HTTP/1.1" 404 339 "-" "Debian APT-HTTP/1.3 (0.8.16~exp12ubuntu10.21)"
+80.91.33.133 - - [17/Feb/2014:09:05:54 +0000] "GET /downloads/product_1 HTTP/1.3" 200 340 "-" "Debian APT-HTTP/1.3 (0.8.16~exp12ubuntu10.22)"
+31.22.86.126 - - [17/Feb/2014:09:05:07 +0000] "GET /downloads/product_1 HTTP/2.1" 200 500 "-" "Debian APT-HTTP/1.3 (0.8.16~exp12ubuntu10.16)"
+50.57.209.92 - - [17/Feb/2014:09:05:42 +0000] "GET /downloads/product_2 HTTP/1.1" 404 341 "-" "Debian APT-HTTP/1.3 (0.9.7.9)"
+
+

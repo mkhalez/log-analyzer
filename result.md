@@ -2,11 +2,11 @@
 
 | Metric | Value |
 |:---|:---|
-| files | https://raw.githubusercontent.com/elastic/examples/master/Common%20Data%20Formats/nginx_logs/nginx_logs |
+| files | nginx_logs |
 | totalRequestsCount | 51412 |
 | average responseSizeInBytes | 592378.44 |
-| max responseSizeInBytes | 86377168.00 |
-| p95 responseSizeInBytes | 490.00 |
+| max responseSizeInBytes | 8.6377168E7 |
+| p95 responseSizeInBytes | 490.0 |
 
 #### resources
 
@@ -34,7 +34,7 @@
 | 2015-05-30 | Saturday | 2875 | 5.59 |
 | 2015-05-20 | Wednesday | 2849 | 5.54 |
 | 2015-05-31 | Sunday | 2860 | 5.56 |
-| 2015-05-21 | Thursday | 2880 | 5.60 |
+| 2015-05-21 | Thursday | 2880 | 5.6 |
 | 2015-05-22 | Friday | 2876 | 5.59 |
 | 2015-06-01 | Monday | 2834 | 5.51 |
 | 2015-05-23 | Saturday | 2891 | 5.62 |
@@ -43,13 +43,13 @@
 | 2015-06-03 | Wednesday | 2823 | 5.49 |
 | 2015-05-25 | Monday | 2832 | 5.51 |
 | 2015-06-04 | Thursday | 893 | 1.74 |
-| 2015-05-26 | Tuesday | 2877 | 5.60 |
+| 2015-05-26 | Tuesday | 2877 | 5.6 |
 | 2015-05-27 | Wednesday | 2883 | 5.61 |
 | 2015-05-17 | Sunday | 1966 | 3.82 |
 | 2015-05-28 | Thursday | 2850 | 5.54 |
 | 2015-05-18 | Monday | 2850 | 5.54 |
 | 2015-05-29 | Friday | 2834 | 5.51 |
-| 2015-05-19 | Tuesday | 2826 | 5.50 |
+| 2015-05-19 | Tuesday | 2826 | 5.5 |
 
 #### uniqueProtocols
 

@@ -1,0 +1,102 @@
+{
+  "files" : [ "test1.log" ],
+  "totalRequestsCount" : 19,
+  "responseSizeInBytes" : {
+    "average" : 141.89,
+    "max" : 1000.0,
+    "p95" : 411.4
+  },
+  "resources" : [ {
+    "resource" : "/downloads/product_2",
+    "totalRequestsCount" : 7
+  }, {
+    "resource" : "/downloads/product_1",
+    "totalRequestsCount" : 5
+  }, {
+    "resource" : "/downloads/product_3",
+    "totalRequestsCount" : 4
+  }, {
+    "resource" : "/downloads/product_4",
+    "totalRequestsCount" : 3
+  } ],
+  "responseCodes" : [ {
+    "code" : 304,
+    "totalResponsesCount" : 14
+  }, {
+    "code" : 404,
+    "totalResponsesCount" : 5
+  } ],
+  "requestsPerDate" : [ {
+    "date" : "2015-02-17",
+    "weekday" : "Tuesday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2015-09-24",
+    "weekday" : "Thursday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2013-08-17",
+    "weekday" : "Saturday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2015-01-23",
+    "weekday" : "Friday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2015-05-12",
+    "weekday" : "Tuesday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2022-05-07",
+    "weekday" : "Saturday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2015-05-01",
+    "weekday" : "Friday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2016-05-17",
+    "weekday" : "Tuesday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  }, {
+    "date" : "2015-06-17",
+    "weekday" : "Wednesday",
+    "totalRequestsCount" : 2,
+    "totalRequestsPercentage" : 10.53
+  }, {
+    "date" : "2015-05-17",
+    "weekday" : "Sunday",
+    "totalRequestsCount" : 8,
+    "totalRequestsPercentage" : 42.11
+  }, {
+    "date" : "2023-05-17",
+    "weekday" : "Wednesday",
+    "totalRequestsCount" : 1,
+    "totalRequestsPercentage" : 5.26
+  } ],
+  "uniqueProtocols" : [ "HTTP/1.1", "HTTP/2.0", "HTTP/1.2", "HTTP/2.1", "HTTP/1.3" ],
+  "uniqueProtocolsAndQuantityOfIt" : [ {
+    "protocol" : "HTTP/1.1",
+    "totalUsageCount" : 15
+  }, {
+    "protocol" : "HTTP/2.0",
+    "totalUsageCount" : 1
+  }, {
+    "protocol" : "HTTP/1.2",
+    "totalUsageCount" : 1
+  }, {
+    "protocol" : "HTTP/2.1",
+    "totalUsageCount" : 1
+  }, {
+    "protocol" : "HTTP/1.3",
+    "totalUsageCount" : 1
+  } ]
+}

@@ -1,6 +1,7 @@
 package academy.statisticutil;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import java.util.Objects;
 
 @JsonPropertyOrder({"protocol", "totalUsageCount"})
 public class UniqueProtocolsInfo {
@@ -24,5 +25,19 @@ public class UniqueProtocolsInfo {
 
     public void increaseTotalUsageCount() {
         totalUsageCount++;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof UniqueProtocolsInfo)) return false;
+        UniqueProtocolsInfo that = (UniqueProtocolsInfo) o;
+        return totalUsageCount == that.totalUsageCount &&
+            Objects.equals(protocol, that.protocol);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(protocol, totalUsageCount);
     }
 }

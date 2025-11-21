@@ -27,7 +27,7 @@ public class ControllerImpl implements Controller {
     private static final Logger logger = LogManager.getLogger(ControllerImpl.class);
     OutPut outPut;
 
-    ControllerImpl(AppConfig config) {
+    public ControllerImpl(AppConfig config) {
         this.config = config;
     }
 
@@ -51,14 +51,22 @@ public class ControllerImpl implements Controller {
 
         Path outputPath = Path.of(config.output());
         Path outputDir = outputPath.getParent();
+        String stringOutputPath = config.output();
         if(outputDir == null) {
             outputDir = Path.of(".");
         }
+
+        if(!config.output().startsWith("./") && !config.output().startsWith("/")) {
+            stringOutputPath = "./" + stringOutputPath;
+            outputPath = Path.of(stringOutputPath);
+        }
+
+
         if(Files.exists(outputPath) || !Files.isWritable(outputDir) ||
             (config.format().equals("json") && !config.output().endsWith(".json")) ||
             (config.format().equals("markdown") && !config.output().endsWith(".md")) ||
             (config.format().equals("adoc") && !config.output().endsWith(".adoc"))) {
-            logger.error("not correct format of output");
+            logger.error("file exist or directory is not writable");
             return false;
         }
 
@@ -73,6 +81,7 @@ public class ControllerImpl implements Controller {
             }
 
             if(from != null && to != null && to.isBefore(from)) {
+                logger.error("from is after to");
                 return false;
             }
 
@@ -137,7 +146,22 @@ public class ControllerImpl implements Controller {
 
         }
 
+        if(Files.isDirectory((path))) {
+            try (Stream<Path> stream = Files.walk(path)) {
+                PathMatcher matcher = FileSystems.getDefault().getPathMatcher("regex:.*\\.(log|txt)");
+                processResources(stream, matcher);
+                logger.info("correct work with directory");
+                return true;
+            } catch (Exception e) {
+                logger.error("error in working with directory");
+                return false;
+            }
+        }
 
+
+        if(!path.isAbsolute() || !path.toString().startsWith("./")) {
+            path = Path.of("./" + path.toString());
+        }
         if(Files.isRegularFile(path)) {
             if(!path.toString().endsWith(".log") && !path.toString().endsWith(".txt")) {
                 return false;
@@ -151,19 +175,11 @@ public class ControllerImpl implements Controller {
                     return false;
                 }
             }
+        } else {
+            logger.info("file is not exist");
         }
 
-        if(Files.isDirectory((path))) {
-            try (Stream<Path> stream = Files.walk(path)) {
-                PathMatcher matcher = FileSystems.getDefault().getPathMatcher("regex:.*\\.(log|txt)");
-                processResources(stream, matcher);
-                logger.info("correct work with directory");
-                return true;
-            } catch (Exception e) {
-                logger.error("error in working with directory");
-                return false;
-            }
-        }
+
 
         return false;
     }

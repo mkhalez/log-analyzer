@@ -1,0 +1,46 @@
+== General information
+[options="header", cols = "l, r"]
+|===
+|Metric |Value
+
+|files |
+|totalRequestsCount |0
+|average responseSizeInBytes |0.0
+|max responseSizeInBytes |0.0
+|p95 responseSizeInBytes |0.0
+|===
+
+== resources
+
+[options="header", cols = "l, r"]
+|===
+|Resource |Quantity
+
+|===
+
+== responseCodes
+
+[options="header", cols = "l, r"]
+|===
+|Code |Quantity
+
+|===
+
+== requestsPerDate
+
+[options="header", cols = "l, a, a, r"]
+|===
+|date |weekday |totalRequestsCount |totalRequestsPercentage
+
+|===
+
+== uniqueProtocols
+
+
+== uniqueProtocolsAndQuantityOfIt
+
+[options="header", cols = "l, r"]
+|===
+|Protocol |Quantity
+
+|===

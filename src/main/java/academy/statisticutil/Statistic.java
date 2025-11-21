@@ -144,6 +144,7 @@ public class Statistic {
     }
 
     private double calculateP95() {
+        if(hundredElement.isEmpty()) return 0;
         ArrayList<Integer> listOfMaxHundredSize = new ArrayList<>(hundredElement);
         listOfMaxHundredSize.sort(Comparator.naturalOrder());
         double result;

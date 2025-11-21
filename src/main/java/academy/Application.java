@@ -12,6 +12,8 @@ import java.util.concurrent.Callable;
 )
 public class Application implements Callable<Integer> {
 
+    public Application() {}
+
     @Option(
         names = { "-p", "--path"},
         description = "the path to one or more NGINX log files",
@@ -53,8 +55,9 @@ public class Application implements Callable<Integer> {
 
     @Override
     public Integer call() {
-        ControllerImpl controller = new ControllerImpl(new AppConfig(path, format,
+        Controller controller = new ControllerImpl(new AppConfig(path, format,
             output, from, to));
+
 
         return controller.execute();
 
