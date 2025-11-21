@@ -150,8 +150,9 @@ public class Statistic {
         listOfMaxHundredSize.sort(Comparator.naturalOrder());
         double result;
 
+        double eps = 1e-9;
         double value = (95.0 / 100 * (listOfMaxHundredSize.size() - 1));
-        if (value == Math.floor(value)) {
+        if (Math.abs(value - Math.floor(value)) < eps) {
             result = listOfMaxHundredSize.get((int) value);
         } else {
             int index = (int) value;

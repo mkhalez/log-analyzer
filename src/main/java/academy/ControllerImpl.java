@@ -10,6 +10,7 @@ import academy.tools.AppConfig;
 import academy.tools.Printer;
 import academy.tools.ToolsToWorkWithLinesInFile;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.nio.file.FileSystems;
@@ -180,13 +181,13 @@ public class ControllerImpl implements Controller {
         return false;
     }
 
-    private void processResources(Stream<Path> stream, PathMatcher matcher) throws Exception {
+    private void processResources(Stream<Path> stream, PathMatcher matcher) throws RuntimeException {
         stream.filter(Files::isRegularFile)
                 .filter(p -> matcher == null || matcher.matches(p.getFileName()))
                 .forEach(p -> {
                     try (Stream<String> innerStream = Files.lines(p)) {
                         processStream(innerStream, p.toString());
-                    } catch (Exception e) {
+                    } catch (IOException e) {
                         throw new RuntimeException("fail to read files");
                     }
                 });
