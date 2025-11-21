@@ -147,7 +147,7 @@ public class ControllerImpl implements Controller {
             }
         }
 
-        if (Files.isDirectory((path))) {
+        if (Files.isDirectory(path)) {
             try (Stream<Path> stream = Files.walk(path)) {
                 PathMatcher matcher = FileSystems.getDefault().getPathMatcher("regex:.*\\.(log|txt)");
                 processResources(stream, matcher);

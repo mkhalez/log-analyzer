@@ -133,7 +133,7 @@ public class Statistic {
         }
 
         String currentNameOfProtocol = informationFromString.protocol();
-        ;
+
         UniqueProtocolsInfo currentProtocol = mapUniqueProtocols.get(currentNameOfProtocol);
         if (currentProtocol == null) {
             mapUniqueProtocols.put(currentNameOfProtocol, new UniqueProtocolsInfo(currentNameOfProtocol, 1));
@@ -151,7 +151,7 @@ public class Statistic {
         double result;
 
         double eps = 1e-9;
-        double value = (95.0 / 100 * (listOfMaxHundredSize.size() - 1));
+        double value = 95.0 / 100 * (listOfMaxHundredSize.size() - 1);
         if (Math.abs(value - Math.floor(value)) < eps) {
             result = listOfMaxHundredSize.get((int) value);
         } else {

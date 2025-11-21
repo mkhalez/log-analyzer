@@ -22,7 +22,7 @@ public class PresentByAdoc implements OutPut {
         result.append("\n");
         result.append("|files |").append(fileString).append("\n");
         result.append("|totalRequestsCount |")
-                .append((statistic.getTotalRequestsCount()))
+                .append(statistic.getTotalRequestsCount())
                 .append("\n");
         result.append("|average responseSizeInBytes |")
                 .append(statistic.getResponseSizeInBytes().getAverage())
