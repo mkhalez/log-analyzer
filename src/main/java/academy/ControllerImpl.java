@@ -17,9 +17,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.PathMatcher;
 import java.time.LocalDate;
+import java.util.stream.Stream;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import java.util.stream.Stream;
 
 public class ControllerImpl implements Controller {
     private final AppConfig config;
@@ -52,35 +52,35 @@ public class ControllerImpl implements Controller {
         Path outputPath = Path.of(config.output());
         Path outputDir = outputPath.getParent();
         String stringOutputPath = config.output();
-        if(outputDir == null) {
+        if (outputDir == null) {
             outputDir = Path.of(".");
         }
 
-        if(!config.output().startsWith("./") && !config.output().startsWith("/")) {
+        if (!config.output().startsWith("./") && !config.output().startsWith("/")) {
             stringOutputPath = "./" + stringOutputPath;
             outputPath = Path.of(stringOutputPath);
         }
 
-
-        if(Files.exists(outputPath) || !Files.isWritable(outputDir) ||
-            (config.format().equals("json") && !config.output().endsWith(".json")) ||
-            (config.format().equals("markdown") && !config.output().endsWith(".md")) ||
-            (config.format().equals("adoc") && !config.output().endsWith(".adoc"))) {
+        if (Files.exists(outputPath)
+                || !Files.isWritable(outputDir)
+                || (config.format().equals("json") && !config.output().endsWith(".json"))
+                || (config.format().equals("markdown") && !config.output().endsWith(".md"))
+                || (config.format().equals("adoc") && !config.output().endsWith(".adoc"))) {
             logger.error("file exist or directory is not writable");
             return false;
         }
 
         try {
             LocalDate from = null, to = null;
-            if(config.from() != null) {
+            if (config.from() != null) {
                 from = LocalDate.parse(config.from());
             }
 
-            if(config.to() != null) {
+            if (config.to() != null) {
                 to = LocalDate.parse(config.to());
             }
 
-            if(from != null && to != null && to.isBefore(from)) {
+            if (from != null && to != null && to.isBefore(from)) {
                 logger.error("from is after to");
                 return false;
             }
@@ -95,20 +95,20 @@ public class ControllerImpl implements Controller {
         Path path = Path.of(config.path());
         String stringPath = config.path();
 
-        if(stringPath.contains("*") || stringPath.contains("?") ||
-            (stringPath.contains("[") && stringPath.contains("]"))) {
+        if (stringPath.contains("*")
+                || stringPath.contains("?")
+                || (stringPath.contains("[") && stringPath.contains("]"))) {
 
             int indexOfSlash = stringPath.lastIndexOf('/');
             String pattern;
             String pathOfDirectory;
-            if(indexOfSlash < 0) {
+            if (indexOfSlash < 0) {
                 pattern = stringPath;
                 pathOfDirectory = ".";
             } else {
-                pattern = stringPath.substring(
-                    indexOfSlash + 1);
+                pattern = stringPath.substring(indexOfSlash + 1);
                 pathOfDirectory = stringPath.substring(0, indexOfSlash);
-                if(!Files.exists(Path.of(pathOfDirectory))) {
+                if (!Files.exists(Path.of(pathOfDirectory))) {
                     logger.error("the transferred directory from the template does not exist");
                     return false;
                 }
@@ -116,7 +116,7 @@ public class ControllerImpl implements Controller {
 
             PathMatcher matcher = FileSystems.getDefault().getPathMatcher("glob:" + pattern);
             Path root = Path.of(pathOfDirectory);
-            try(Stream<Path> stream = Files.walk(root)) {
+            try (Stream<Path> stream = Files.walk(root)) {
                 processResources(stream, matcher);
                 logger.info("correct work with patter");
                 return true;
@@ -126,7 +126,7 @@ public class ControllerImpl implements Controller {
             }
         }
 
-        if(stringPath.startsWith("https://")) {
+        if (stringPath.startsWith("https://")) {
             URL url;
             try {
                 url = new URL(stringPath);
@@ -135,7 +135,7 @@ public class ControllerImpl implements Controller {
                 return false;
             }
 
-            try(BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(url.openStream()))) {
                 processResources(reader.lines(), url.toString());
                 logger.info("correct work with remote resource");
                 return true;
@@ -143,10 +143,9 @@ public class ControllerImpl implements Controller {
                 logger.error("error in reading remote resource");
                 return false;
             }
-
         }
 
-        if(Files.isDirectory((path))) {
+        if (Files.isDirectory((path))) {
             try (Stream<Path> stream = Files.walk(path)) {
                 PathMatcher matcher = FileSystems.getDefault().getPathMatcher("regex:.*\\.(log|txt)");
                 processResources(stream, matcher);
@@ -158,12 +157,11 @@ public class ControllerImpl implements Controller {
             }
         }
 
-
-        if(!path.isAbsolute() || !path.toString().startsWith("./")) {
+        if (!path.isAbsolute() || !path.toString().startsWith("./")) {
             path = Path.of("./" + path.toString());
         }
-        if(Files.isRegularFile(path)) {
-            if(!path.toString().endsWith(".log") && !path.toString().endsWith(".txt")) {
+        if (Files.isRegularFile(path)) {
+            if (!path.toString().endsWith(".log") && !path.toString().endsWith(".txt")) {
                 return false;
             } else {
                 try {
@@ -179,21 +177,19 @@ public class ControllerImpl implements Controller {
             logger.info("file is not exist");
         }
 
-
-
         return false;
     }
 
     private void processResources(Stream<Path> stream, PathMatcher matcher) throws Exception {
         stream.filter(Files::isRegularFile)
-            .filter(p -> matcher == null || matcher.matches(p.getFileName()))
-            .forEach(p -> {
-                try (Stream<String> innerStream = Files.lines(p)) {
-                    processStream(innerStream, p.toString());
-                } catch (Exception e) {
-                    throw new RuntimeException("fail to read files");
-                }
-            });
+                .filter(p -> matcher == null || matcher.matches(p.getFileName()))
+                .forEach(p -> {
+                    try (Stream<String> innerStream = Files.lines(p)) {
+                        processStream(innerStream, p.toString());
+                    } catch (Exception e) {
+                        throw new RuntimeException("fail to read files");
+                    }
+                });
     }
 
     private void processResources(Stream<String> stream, String path) throws Exception {
@@ -206,9 +202,9 @@ public class ControllerImpl implements Controller {
 
     private void processStream(Stream<String> stream, String path) {
         stream.forEach(line -> {
-            if(ToolsToWorkWithLinesInFile.checkFormat(line)) {
-                InformationFromString informationFromString = ToolsToWorkWithLinesInFile
-                    .getInformationFromString(line, path);
+            if (ToolsToWorkWithLinesInFile.checkFormat(line)) {
+                InformationFromString informationFromString =
+                        ToolsToWorkWithLinesInFile.getInformationFromString(line, path);
                 statistic.analyzeLine(informationFromString);
             } else {
                 logger.warn("Line does not match format: {}", line);
@@ -218,6 +214,6 @@ public class ControllerImpl implements Controller {
 
     @Override
     public void outputInformation() {
-         Printer.print(outPut.present(statistic), Path.of(config.output()));
+        Printer.print(outPut.present(statistic), Path.of(config.output()));
     }
 }

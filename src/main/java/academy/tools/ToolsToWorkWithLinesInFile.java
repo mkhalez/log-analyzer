@@ -8,9 +8,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class ToolsToWorkWithLinesInFile {
-    private static final Pattern pattern = Pattern.compile("^[\\d.]+ - [^ ]+ \\[(\\d{2}" +
-        "/[A-Za-z]{3}/\\d{4}:\\d{2}:\\d{2}:\\d{2} \\+\\d{4})\\] \"[A-Z]+ ([^\" ]+) " +
-        "([^\" ]+)\" (\\d{3}) (\\d+) \"[^\" ]+\" \"[^\"]+\"$");
+    private static final Pattern pattern = Pattern.compile(
+            "^[\\d.]+ - [^ ]+ \\[(\\d{2}" + "/[A-Za-z]{3}/\\d{4}:\\d{2}:\\d{2}:\\d{2} \\+\\d{4})\\] \"[A-Z]+ ([^\" ]+) "
+                    + "([^\" ]+)\" (\\d{3}) (\\d+) \"[^\" ]+\" \"[^\"]+\"$");
     private static Matcher matcher;
 
     public static boolean checkFormat(String line) {
@@ -19,8 +19,14 @@ public class ToolsToWorkWithLinesInFile {
     }
 
     public static InformationFromString getInformationFromString(String line, String path) {
-        return new InformationFromString(getIsoDate(matcher.group(1)), getWeekDay(matcher.group(1)),
-            matcher.group(2), matcher.group(3), matcher.group(4), matcher.group(5), path);
+        return new InformationFromString(
+                getIsoDate(matcher.group(1)),
+                getWeekDay(matcher.group(1)),
+                matcher.group(2),
+                matcher.group(3),
+                matcher.group(4),
+                matcher.group(5),
+                path);
     }
 
     private static String getIsoDate(String dateInLine) {

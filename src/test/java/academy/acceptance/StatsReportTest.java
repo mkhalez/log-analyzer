@@ -7,25 +7,23 @@ import static org.junit.jupiter.api.Assertions.fail;
 import academy.Controller;
 import academy.ControllerImpl;
 import academy.tools.AppConfig;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public class StatsReportTest {
     private static final Logger logger = LogManager.getLogger(StatsReportTest.class);
+
     @Test
     @DisplayName("Сохранение статистики в формате JSON")
     void jsonTest() {
         String logFile = "filesToWorkWithTest/StatsReportTest/test1.log";
         String resultFile = "filesToWorkWithTest/StatsReportTest/result1.json";
-        Controller controller = new ControllerImpl(new AppConfig(logFile,
-            "json", resultFile, null, null));
+        Controller controller = new ControllerImpl(new AppConfig(logFile, "json", resultFile, null, null));
         ObjectMapper mapper = new ObjectMapper();
 
         int state = controller.execute();
@@ -44,8 +42,7 @@ public class StatsReportTest {
     void markdownTest() {
         String logFile = "filesToWorkWithTest/StatsReportTest/test2.txt";
         String resultFile = "filesToWorkWithTest/StatsReportTest/result2.md";
-        Controller controller = new ControllerImpl(new AppConfig(logFile,
-            "markdown", resultFile, null, null));
+        Controller controller = new ControllerImpl(new AppConfig(logFile, "markdown", resultFile, null, null));
 
         int state = controller.execute();
 
@@ -63,8 +60,7 @@ public class StatsReportTest {
     void adocTest() {
         String logFile = "filesToWorkWithTest/StatsReportTest/test3.txt";
         String resultFile = "filesToWorkWithTest/StatsReportTest/result3.adoc";
-        Controller controller = new ControllerImpl(new AppConfig(logFile,
-            "adoc", resultFile, null, null));
+        Controller controller = new ControllerImpl(new AppConfig(logFile, "adoc", resultFile, null, null));
 
         int state = controller.execute();
 
@@ -78,7 +74,7 @@ public class StatsReportTest {
     }
 
     private void deleteFile(String file) {
-        try{
+        try {
             Files.delete(Path.of(file));
         } catch (Exception e) {
             logger.error("file is not exist");

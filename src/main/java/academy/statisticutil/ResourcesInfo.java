@@ -1,8 +1,8 @@
 package academy.statisticutil;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import org.jetbrains.annotations.NotNull;
 import java.util.Objects;
+import org.jetbrains.annotations.NotNull;
 
 @JsonPropertyOrder({"resource", "totalRequestsCount"})
 public class ResourcesInfo implements Comparable<ResourcesInfo> {
@@ -19,7 +19,6 @@ public class ResourcesInfo implements Comparable<ResourcesInfo> {
     public String getResource() {
         return resource;
     }
-
 
     public int getTotalRequestsCount() {
         return totalRequestsCount;
@@ -39,13 +38,11 @@ public class ResourcesInfo implements Comparable<ResourcesInfo> {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         ResourcesInfo that = (ResourcesInfo) o;
-        return totalRequestsCount == that.totalRequestsCount &&
-            Objects.equals(resource, that.resource);
+        return totalRequestsCount == that.totalRequestsCount && Objects.equals(resource, that.resource);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(resource, totalRequestsCount);
     }
-
 }

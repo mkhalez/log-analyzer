@@ -1,6 +1,5 @@
 package academy.statisticutil;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
@@ -19,6 +18,7 @@ public class ResponseSizeInBytes {
     public void setAverage(double average) {
         this.average = average;
     }
+
     @JsonIgnore
     public int getIntMax() {
         return max;

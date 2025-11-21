@@ -1,11 +1,9 @@
 package academy.statisticutil;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.util.Objects;
 
-@JsonPropertyOrder({"date", "weekday", "totalRequestsCount",
-"totalRequestsPercentage"})
+@JsonPropertyOrder({"date", "weekday", "totalRequestsCount", "totalRequestsPercentage"})
 public class RequestsPerDateInfo {
     private String date;
     private String weekday;
@@ -49,10 +47,10 @@ public class RequestsPerDateInfo {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof RequestsPerDateInfo that)) return false;
-        return totalRequestsCount == that.totalRequestsCount &&
-            Double.compare(that.getTotalRequestsPercentage(), getTotalRequestsPercentage()) == 0 &&
-            Objects.equals(date, that.date) &&
-            Objects.equals(weekday, that.weekday);
+        return totalRequestsCount == that.totalRequestsCount
+                && Double.compare(that.getTotalRequestsPercentage(), getTotalRequestsPercentage()) == 0
+                && Objects.equals(date, that.date)
+                && Objects.equals(weekday, that.weekday);
     }
 
     @Override

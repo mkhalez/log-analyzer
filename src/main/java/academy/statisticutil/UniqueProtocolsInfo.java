@@ -32,8 +32,7 @@ public class UniqueProtocolsInfo {
         if (this == o) return true;
         if (!(o instanceof UniqueProtocolsInfo)) return false;
         UniqueProtocolsInfo that = (UniqueProtocolsInfo) o;
-        return totalUsageCount == that.totalUsageCount &&
-            Objects.equals(protocol, that.protocol);
+        return totalUsageCount == that.totalUsageCount && Objects.equals(protocol, that.protocol);
     }
 
     @Override

@@ -7,8 +7,7 @@ public class ResponseCodesInfo {
     private int code;
     private int totalResponsesCount;
 
-    public ResponseCodesInfo() {
-    }
+    public ResponseCodesInfo() {}
 
     public ResponseCodesInfo(int code, int totalResponsesCount) {
         this.code = code;

@@ -1,11 +1,9 @@
 package academy.statisticutil;
 
-
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
@@ -16,12 +14,20 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@JsonPropertyOrder({"files", "totalRequestsCount", "responseSizeInBytes",
-"resources", "responseCodes", "requestsPerDate", "uniqueProtocols", "uniqueProtocolsAndQuantityOfIt"})
+@JsonPropertyOrder({
+    "files",
+    "totalRequestsCount",
+    "responseSizeInBytes",
+    "resources",
+    "responseCodes",
+    "requestsPerDate",
+    "uniqueProtocols",
+    "uniqueProtocolsAndQuantityOfIt"
+})
 public class Statistic {
     private final Set<String> files = new HashSet<>();
     private int totalRequestsCount = 0;
-    private  ResponseSizeInBytes responseSizeInBytes = new ResponseSizeInBytes();
+    private ResponseSizeInBytes responseSizeInBytes = new ResponseSizeInBytes();
 
     private List<ResourcesInfo> resources;
     private final Map<String, ResourcesInfo> mapResources = new HashMap<>();
@@ -75,29 +81,26 @@ public class Statistic {
         String codeOfDate = informationFromString.date();
         LocalDate dateOfLog = LocalDate.parse(codeOfDate);
 
-        if(from != null && dateOfLog.isBefore(from) ||
-            to != null && dateOfLog.isAfter(to)) {
+        if (from != null && dateOfLog.isBefore(from) || to != null && dateOfLog.isAfter(to)) {
             return;
         }
-
 
         totalRequestsCount++;
 
         int responseSizeInByte = Integer.parseInt(informationFromString.responseSizeInBytes());
 
         double currentAverage = responseSizeInBytes.getAverage();
-        currentAverage= (double)(currentAverage +
-            (responseSizeInByte - currentAverage) / totalRequestsCount);
+        currentAverage = (double) (currentAverage + (responseSizeInByte - currentAverage) / totalRequestsCount);
         responseSizeInBytes.setAverage(currentAverage);
 
         int currentMax = responseSizeInBytes.getIntMax();
-        if(currentMax < responseSizeInByte) {
+        if (currentMax < responseSizeInByte) {
             responseSizeInBytes.setMax(responseSizeInByte);
         }
 
         int MAX_SIZE_OF_WINDOW = 300;
 
-        if(hundredElement.size() == MAX_SIZE_OF_WINDOW) {
+        if (hundredElement.size() == MAX_SIZE_OF_WINDOW) {
             hundredElement.removeFirst();
             hundredElement.addLast(responseSizeInByte);
         } else {
@@ -106,36 +109,34 @@ public class Statistic {
 
         String currentNameOfResource = informationFromString.resource();
         ResourcesInfo currentResource = mapResources.get(currentNameOfResource);
-        if(currentResource == null) {
-            mapResources.put(currentNameOfResource,
-                new ResourcesInfo(currentNameOfResource, 1));
+        if (currentResource == null) {
+            mapResources.put(currentNameOfResource, new ResourcesInfo(currentNameOfResource, 1));
         } else {
             currentResource.increaseTotalRequestsCount();
         }
 
         int currentResponseCode = Integer.parseInt(informationFromString.code());
         ResponseCodesInfo currentCode = mapResponseCodes.get(currentResponseCode);
-        if(currentCode == null) {
-            mapResponseCodes.put(currentResponseCode,
-                new ResponseCodesInfo(currentResponseCode, 1));
+        if (currentCode == null) {
+            mapResponseCodes.put(currentResponseCode, new ResponseCodesInfo(currentResponseCode, 1));
         } else {
             currentCode.increaseTotalResponsesCount();
         }
 
         String currentDate = informationFromString.date();
         RequestsPerDateInfo currentRequestsPerDate = mapRequestsPerDate.get(currentDate);
-        if(currentRequestsPerDate == null) {
-            mapRequestsPerDate.put(currentDate,
-                new RequestsPerDateInfo(currentDate, informationFromString.weekday(), 1, 0));
+        if (currentRequestsPerDate == null) {
+            mapRequestsPerDate.put(
+                    currentDate, new RequestsPerDateInfo(currentDate, informationFromString.weekday(), 1, 0));
         } else {
             currentRequestsPerDate.increaseTotalRequestsCount();
         }
 
-        String currentNameOfProtocol = informationFromString.protocol();;
+        String currentNameOfProtocol = informationFromString.protocol();
+        ;
         UniqueProtocolsInfo currentProtocol = mapUniqueProtocols.get(currentNameOfProtocol);
-        if(currentProtocol == null) {
-            mapUniqueProtocols.put(currentNameOfProtocol,
-                new UniqueProtocolsInfo(currentNameOfProtocol, 1));
+        if (currentProtocol == null) {
+            mapUniqueProtocols.put(currentNameOfProtocol, new UniqueProtocolsInfo(currentNameOfProtocol, 1));
         } else {
             currentProtocol.increaseTotalUsageCount();
         }
@@ -144,32 +145,31 @@ public class Statistic {
     }
 
     private double calculateP95() {
-        if(hundredElement.isEmpty()) return 0;
+        if (hundredElement.isEmpty()) return 0;
         ArrayList<Integer> listOfMaxHundredSize = new ArrayList<>(hundredElement);
         listOfMaxHundredSize.sort(Comparator.naturalOrder());
         double result;
 
-        double value = (95.0/100 * (listOfMaxHundredSize.size() - 1));
+        double value = (95.0 / 100 * (listOfMaxHundredSize.size() - 1));
         if (value == Math.floor(value)) {
-            result = listOfMaxHundredSize.get((int)value);
+            result = listOfMaxHundredSize.get((int) value);
         } else {
-            int index = (int)value;
+            int index = (int) value;
             int nexIndex = index + 1;
             double f = value - index;
-            result = listOfMaxHundredSize.get(index) + f *
-                (listOfMaxHundredSize.get(nexIndex) - listOfMaxHundredSize.get(index));
+            result = listOfMaxHundredSize.get(index)
+                    + f * (listOfMaxHundredSize.get(nexIndex) - listOfMaxHundredSize.get(index));
         }
         return result;
     }
 
-
-    public void setFrom(LocalDate from){
+    public void setFrom(LocalDate from) {
         this.from = from;
     }
-    public void setTo(LocalDate to){
+
+    public void setTo(LocalDate to) {
         this.to = to;
     }
-
 
     public Set<String> getFiles() {
         List<String> filesToReturn = new ArrayList<>(files);
@@ -187,19 +187,17 @@ public class Statistic {
     }
 
     private void recalculationRequestsPerDate(List<RequestsPerDateInfo> getRequestsPerDate) {
-        for(var date : getRequestsPerDate) {
-            date.setTotalRequestsPercentage(100 * (double)date.getTotalRequestsCount() / totalRequestsCount);
+        for (var date : getRequestsPerDate) {
+            date.setTotalRequestsPercentage(100 * (double) date.getTotalRequestsCount() / totalRequestsCount);
         }
-
     }
 
     private static String getFileName(String fullFileName) {
         int lastSeparatorIndex = fullFileName.lastIndexOf("/");
-        if(lastSeparatorIndex == -1) {
+        if (lastSeparatorIndex == -1) {
             return fullFileName;
         }
 
         return fullFileName.substring(lastSeparatorIndex + 1);
     }
-
 }

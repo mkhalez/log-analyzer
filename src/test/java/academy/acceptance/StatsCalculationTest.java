@@ -8,23 +8,23 @@ import academy.ControllerImpl;
 import academy.tools.AppConfig;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
 
 public class StatsCalculationTest {
     private static final Logger logger = LogManager.getLogger(StatsCalculationTest.class);
+
     @Test
     @DisplayName("Расчет статистики на основании локального log-файла в json")
     void happyPathTest1() {
         String logFile = "filesToWorkWithTest/StatsCalculationTest/test1.log";
         String resultFile = "filesToWorkWithTest/StatsCalculationTest/result1.json";
-        Controller controller = new ControllerImpl(new AppConfig(logFile,
-            "json", resultFile, null, null));
+        Controller controller = new ControllerImpl(new AppConfig(logFile, "json", resultFile, null, null));
         ObjectMapper mapper = new ObjectMapper();
 
         int state = controller.execute();
@@ -36,7 +36,7 @@ public class StatsCalculationTest {
             assertEquals(j1, j2);
             deleteFile(resultFile);
         } catch (Exception e) {
-           logger.error("fail to compare json");
+            logger.error("fail to compare json");
         }
     }
 
@@ -45,8 +45,7 @@ public class StatsCalculationTest {
     void happyPathTest2() {
         String logFile = "filesToWorkWithTest/StatsCalculationTest/test2.txt";
         String resultFile = "filesToWorkWithTest/StatsCalculationTest/result2.md";
-        Controller controller = new ControllerImpl(new AppConfig(logFile,
-            "markdown", resultFile, null, null));
+        Controller controller = new ControllerImpl(new AppConfig(logFile, "markdown", resultFile, null, null));
 
         int state = controller.execute();
 
@@ -68,8 +67,7 @@ public class StatsCalculationTest {
     void happyPathTest3() {
         String logFile = "filesToWorkWithTest/StatsCalculationTest/test3.txt";
         String resultFile = "filesToWorkWithTest/StatsCalculationTest/result3.adoc";
-        Controller controller = new ControllerImpl(new AppConfig(logFile,
-            "adoc", resultFile, null, null));
+        Controller controller = new ControllerImpl(new AppConfig(logFile, "adoc", resultFile, null, null));
 
         int state = controller.execute();
 
@@ -86,10 +84,8 @@ public class StatsCalculationTest {
         }
     }
 
-
-
     private void deleteFile(String file) {
-        try{
+        try {
             Files.delete(Path.of(file));
         } catch (Exception e) {
             logger.error("file is not exist");
