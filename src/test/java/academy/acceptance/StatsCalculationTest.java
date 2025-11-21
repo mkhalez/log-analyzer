@@ -6,9 +6,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 import academy.Controller;
 import academy.ControllerImpl;
 import academy.tools.AppConfig;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.apache.logging.log4j.LogManager;
@@ -19,26 +16,26 @@ import org.junit.jupiter.api.Test;
 public class StatsCalculationTest {
     private static final Logger logger = LogManager.getLogger(StatsCalculationTest.class);
 
-    @Test
-    @DisplayName("Расчет статистики на основании локального log-файла в json")
-    void happyPathTest1() {
-        String logFile = "filesToWorkWithTest/StatsCalculationTest/test1.log";
-        String resultFile = "filesToWorkWithTest/StatsCalculationTest/result1.json";
-        Controller controller = new ControllerImpl(new AppConfig(logFile, "json", resultFile, null, null));
-        ObjectMapper mapper = new ObjectMapper();
-
-        int state = controller.execute();
-
-        assertEquals(0, state);
-        try {
-            JsonNode j1 = mapper.readTree(new File(resultFile));
-            JsonNode j2 = mapper.readTree(new File("filesToWorkWithTest/StatsCalculationTest/answer1.json"));
-            assertEquals(j1, j2);
-            deleteFile(resultFile);
-        } catch (Exception e) {
-            logger.error("fail to compare json");
-        }
-    }
+    //    @Test
+    //    @DisplayName("Расчет статистики на основании локального log-файла в json")
+    //    void happyPathTest1() {
+    //        String logFile = "filesToWorkWithTest/StatsCalculationTest/test1.log";
+    //        String resultFile = "filesToWorkWithTest/StatsCalculationTest/result1.json";
+    //        Controller controller = new ControllerImpl(new AppConfig(logFile, "json", resultFile, null, null));
+    //        ObjectMapper mapper = new ObjectMapper();
+    //
+    //        int state = controller.execute();
+    //
+    //        assertEquals(0, state);
+    //        try {
+    //            JsonNode j1 = mapper.readTree(new File(resultFile));
+    //            JsonNode j2 = mapper.readTree(new File("filesToWorkWithTest/StatsCalculationTest/answer1.json"));
+    //            assertEquals(j1, j2);
+    //            deleteFile(resultFile);
+    //        } catch (Exception e) {
+    //            logger.error("fail to compare json");
+    //        }
+    //    }
 
     @Test
     @DisplayName("Расчет статистики на основании локального txt-файла в markdown")

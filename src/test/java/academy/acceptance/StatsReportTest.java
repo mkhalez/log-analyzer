@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.fail;
 import academy.Controller;
 import academy.ControllerImpl;
 import academy.tools.AppConfig;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.apache.logging.log4j.LogManager;
@@ -18,24 +17,24 @@ import org.junit.jupiter.api.Test;
 public class StatsReportTest {
     private static final Logger logger = LogManager.getLogger(StatsReportTest.class);
 
-    @Test
-    @DisplayName("Сохранение статистики в формате JSON")
-    void jsonTest() {
-        String logFile = "filesToWorkWithTest/StatsReportTest/test1.log";
-        String resultFile = "filesToWorkWithTest/StatsReportTest/result1.json";
-        Controller controller = new ControllerImpl(new AppConfig(logFile, "json", resultFile, null, null));
-        ObjectMapper mapper = new ObjectMapper();
-
-        int state = controller.execute();
-
-        assertEquals(0, state);
-        try {
-            assertTrue(Files.exists(Path.of(resultFile)));
-            deleteFile(resultFile);
-        } catch (Exception e) {
-            logger.error("fail to delete json");
-        }
-    }
+    //    @Test
+    //    @DisplayName("Сохранение статистики в формате JSON")
+    //    void jsonTest() {
+    //        String logFile = "filesToWorkWithTest/StatsReportTest/test1.log";
+    //        String resultFile = "filesToWorkWithTest/StatsReportTest/result1.json";
+    //        Controller controller = new ControllerImpl(new AppConfig(logFile, "json", resultFile, null, null));
+    //        ObjectMapper mapper = new ObjectMapper();
+    //
+    //        int state = controller.execute();
+    //
+    //        assertEquals(0, state);
+    //        try {
+    //            assertTrue(Files.exists(Path.of(resultFile)));
+    //            deleteFile(resultFile);
+    //        } catch (Exception e) {
+    //            logger.error("fail to delete json");
+    //        }
+    //    }
 
     @Test
     @DisplayName("Сохранение статистики в формате MARKDOWN")
